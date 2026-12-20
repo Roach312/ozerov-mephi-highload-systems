@@ -1,0 +1,32 @@
+GET http://127.0.0.1:18080/analyze?cache=off
+target=1000 RPS duration=15s requests=15000
+start 2026-12-20T16:54:31Z
+end   2026-12-20T16:54:46Z
+http=map[200:15000] errors=0 success=100.0000% active_seconds=15/15
+elapsed=15.000s successful_rps=1000.02 flagged=0
+latency_ms avg=0.715 p50=0.689 p95=0.980 p99=1.523 max=10.330
+handler cache=off n=15000 avg_ms=0.15700
+GET http://127.0.0.1:18080/analyze?cache=on
+target=1000 RPS duration=15s requests=15000
+start 2026-12-20T16:54:47Z
+end   2026-12-20T16:55:02Z
+http=map[200:15000] errors=0 success=100.0000% active_seconds=15/15
+elapsed=15.000s successful_rps=1000.02 flagged=0
+latency_ms avg=0.638 p50=0.587 p95=0.969 p99=1.756 max=8.327
+handler cache=on n=15000 avg_ms=0.08562
+GET http://127.0.0.1:18080/analyze?cache=on
+target=1000 RPS duration=15s requests=15000
+start 2026-12-20T16:55:04Z
+end   2026-12-20T16:55:19Z
+http=map[200:15000] errors=0 success=100.0000% active_seconds=15/15
+elapsed=15.000s successful_rps=1000.02 flagged=0
+latency_ms avg=0.613 p50=0.561 p95=0.914 p99=1.552 max=6.737
+handler cache=on n=15000 avg_ms=0.08604
+GET http://127.0.0.1:18080/analyze?cache=off
+target=1000 RPS duration=15s requests=15000
+start 2026-12-20T16:55:20Z
+end   2026-12-20T16:55:35Z
+http=map[200:15000] errors=0 success=100.0000% active_seconds=15/15
+elapsed=15.001s successful_rps=999.92 flagged=0
+latency_ms avg=0.689 p50=0.627 p95=1.025 p99=1.884 max=14.296
+handler cache=off n=15000 avg_ms=0.16135

@@ -1,0 +1,13 @@
+16:52:19  telemetry   Deployment/telemetry   cpu: 63%/70%   2     5     4     14m
+16:52:29  telemetry   Deployment/telemetry   cpu: 65%/70%   2     5     4     14m
+16:52:39  telemetry   Deployment/telemetry   cpu: 61%/70%   2     5     4     14m
+16:52:49  telemetry   Deployment/telemetry   cpu: 61%/70%   2     5     4     14m
+16:52:59  telemetry   Deployment/telemetry   cpu: 32%/70%   2     5     4     14m
+16:53:09  telemetry   Deployment/telemetry   cpu: 31%/70%   2     5     4     15m
+16:53:19  telemetry   Deployment/telemetry   cpu: 31%/70%   2     5     4     15m
+16:53:29  telemetry   Deployment/telemetry   cpu: 32%/70%   2     5     4     15m
+16:53:39  telemetry   Deployment/telemetry   cpu: 31%/70%   2     5     4     15m
+16:53:49  telemetry   Deployment/telemetry   cpu: 31%/70%   2     5     4     15m
+16:53:59  telemetry   Deployment/telemetry   cpu: 32%/70%   2     5     2     15m
+16:54:09  telemetry   Deployment/telemetry   cpu: 55%/70%   2     5     2     16m
+16:54:19  telemetry   Deployment/telemetry   cpu: 55%/70%   2     5     2     16m

@@ -1,0 +1,7 @@
+GET http://127.0.0.1:18080/analyze
+target=200 RPS duration=130s requests=26000
+start 2026-12-20T16:52:19Z
+end   2026-12-20T16:54:29Z
+http=map[200:26000] errors=0 success=100.0000% active_seconds=130/130
+elapsed=129.997s successful_rps=200.00 flagged=0
+latency_ms avg=1.667 p50=1.545 p95=2.973 p99=4.299 max=23.927

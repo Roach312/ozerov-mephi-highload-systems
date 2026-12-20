@@ -1,0 +1,16 @@
+File: service
+Build ID: fb46eb1b4dac52809c137b1c43199e15a6746aa2
+Type: cpu
+Time: 2026-12-20 19:40:29 MSK
+Duration: 30s, Total samples = 1690ms ( 5.63%)
+Showing nodes accounting for 900ms, 53.25% of 1690ms total
+Showing top 8 nodes out of 291
+      flat  flat%   sum%        cum   cum%
+     380ms 22.49% 22.49%      380ms 22.49%  internal/runtime/syscall/linux.Syscall6
+     280ms 16.57% 39.05%      280ms 16.57%  runtime.futex
+      80ms  4.73% 43.79%       80ms  4.73%  runtime.getMCache (inline)
+      40ms  2.37% 46.15%      270ms 15.98%  runtime.mallocgc
+      30ms  1.78% 47.93%       70ms  4.14%  encoding/json.checkValid
+      30ms  1.78% 49.70%       30ms  1.78%  encoding/json.unquoteBytes
+      30ms  1.78% 51.48%       30ms  1.78%  runtime.(*mspan).writeHeapBitsSmall
+      30ms  1.78% 53.25%       30ms  1.78%  runtime.nanotime

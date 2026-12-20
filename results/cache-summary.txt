@@ -1,0 +1,10 @@
+GET /analyze    500 requests/s    15 s per run    stream=0
+source: scripts/cache.sh, identical JSON checked with cmp
+run    cache     HTTP 200    mean, ms    p50, ms    p95, ms    p99, ms
+  1    off         7500       1.252      1.040      1.922      3.668
+  2    on          7500       1.053      0.943      1.856      2.491
+  3    on          7500       1.031      0.916      1.971      2.618
+  4    off         7500       1.149      1.042      2.023      2.920
+
+mean(off) = 1.2005 ms    mean(on) = 1.0420 ms
+reduction = 13.20%

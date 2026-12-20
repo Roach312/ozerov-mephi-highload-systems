@@ -1,0 +1,2 @@
+2026/12/20 16:48:07 [error] 97#97: *5059 connect() failed (111: Connection refused) while connecting to upstream, client: 10.244.0.1, server: _, request: "GET /analyze?cache=on HTTP/1.1", upstream: "http://10.244.0.21:8080/analyze?cache=on", host: "127.0.0.1:18080"
+2026/12/20 16:48:07 [error] 97#97: *5060 connect() failed (111: Connection refused) while connecting to upstream, client: 10.244.0.1, server: _, request: "GET /analyze?cache=on HTTP/1.1", upstream: "http://10.244.0.21:8080/analyze?cache=on", host: "127.0.0.1:18080"

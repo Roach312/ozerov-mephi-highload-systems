@@ -1,0 +1,12 @@
+$ kind version && kubectl get nodes
+kind v0.30.0 go1.24.6 darwin/arm64
+NAME                      STATUS   ROLES           AGE     VERSION
+ozerov-hl-control-plane   Ready    control-plane   5m44s   v1.34.0
+$ helm list -n telemetry
+ingress ingress-nginx-4.13.3 deployed
+prom prometheus-27.39.0 deployed
+redis redis-20.11.5 deployed
+$ docker image ls ozerov-telemetry:v1
+REPOSITORY         TAG       SIZE
+ozerov-telemetry   v1        18.9MB
+Size=4849268 bytes    OS=linux    arch=arm64

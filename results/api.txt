@@ -1,0 +1,12 @@
+POST http://127.0.0.1:18080/analyze?stream=87
+{"timestamp": "2026-12-20T16:43:07.154+00:00", "cpu": 49, "rps": 650}
+HTTP 200
+{
+  "timestamp": "2026-12-20T16:43:07.154Z",
+  "samples": 50,
+  "forecast_rps": 503.02,
+  "average_cpu": 49,
+  "detector_ready": true,
+  "anomaly": true
+}
+POST {}   HTTP 400 expected timestamp, cpu (0..100), rps (0..1e12)

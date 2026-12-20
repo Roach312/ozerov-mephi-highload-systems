@@ -1,0 +1,21 @@
+configmap/locust-script created
+job.batch/locust created
+job.batch/locust condition met
+[2026-12-20 16:48:22,695] locust-kqpc7/INFO/locust.main: Starting Locust 2.40.4
+[2026-12-20 16:48:22,695] locust-kqpc7/INFO/locust.main: Run time limit set to 60 seconds
+[2026-12-20 16:48:22,695] locust-kqpc7/INFO/locust.runners: Ramping to 50 users at a rate of 50.00 per second
+[2026-12-20 16:48:22,696] locust-kqpc7/INFO/locust.runners: All users spawned: {"Emitter": 50} (50 total users)
+[2026-12-20 16:49:22,586] locust-kqpc7/INFO/locust.main: --run-time limit reached, shutting down
+[2026-12-20 16:49:22,614] locust-kqpc7/INFO/locust.main: Shutting down (exit code 0)
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     /analyze?stream=1                                                              29950     0(0.00%) |      6       0      26      6 |  500.72        0.00
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                     29950     0(0.00%) |      6       0      26      6 |  500.72        0.00
+
+Response time percentiles (approximated)
+Type     Name                                                                                  50%    66%    75%    80%    90%    95%    98%    99%  99.9% 99.99%   100% # reqs
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+POST     /analyze?stream=1                                                                       6      8      9     10     12     14     15     16     21     26     26  29950
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+         Aggregated                                                                              6      8      9     10     12     14     15     16     21     26     26  29950

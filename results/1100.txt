@@ -1,0 +1,7 @@
+POST http://127.0.0.1:18080/analyze
+target=1100 RPS duration=60s requests=66000
+start 2026-12-20T16:46:07Z
+end   2026-12-20T16:47:07Z
+http=map[200:66000] errors=0 success=100.0000% active_seconds=60/60
+elapsed=60.000s successful_rps=1100.00 flagged=654
+latency_ms avg=0.635 p50=0.606 p95=0.802 p99=1.555 max=16.433

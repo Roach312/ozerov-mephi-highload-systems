@@ -1,0 +1,14 @@
+Prometheus   GET /api/v1/query    2026-12-20T16:43:07+00:00
+count(up{job="telemetry"} == 1) = 4
+sum(rate(telemetry_events_total[30s])) = 499.96000000000004
+sum(increase(telemetry_anomalies_total[1m])) = 302.18181818181813
+max(ALERTS{alertname="AnomalyBurst",alertstate="firing"}) = 1
+
+Alertmanager   GET /api/v2/alerts
+{
+  "alertname": "AnomalyBurst",
+  "severity": "warning",
+  "state": "active",
+  "updatedAt": "2026-12-20T16:43:06.637Z",
+  "summary": "За последнюю минуту сервис обнаружил больше пяти аномалий"
+}

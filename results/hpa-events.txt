@@ -1,0 +1,4 @@
+WHEN                   WHAT
+2026-12-20T16:40:36Z   New size: 4; reason: cpu resource utilization (percentage of request) above target
+2026-12-20T16:45:37Z   New size: 5; reason: cpu resource utilization (percentage of request) above target
+2026-12-20T16:48:07Z   New size: 4; reason: All metrics below target
