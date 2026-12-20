@@ -1,0 +1,57 @@
+configmapReload:
+  prometheus:
+    enabled: false
+prometheus-node-exporter:
+  enabled: false
+prometheus-pushgateway:
+  enabled: false
+kube-state-metrics:
+  enabled: true
+  collectors: [deployments, horizontalpodautoscalers, pods]
+alertmanager:
+  enabled: true
+  persistence:
+    enabled: false
+server:
+  retention: 6h
+  persistentVolume:
+    enabled: false
+  global:
+    scrape_interval: 5s
+    scrape_timeout: 4s
+    evaluation_interval: 5s
+  resources:
+    requests: {cpu: 80m, memory: 128Mi}
+    limits: {cpu: 600m, memory: 384Mi}
+  alertmanagers:
+    - static_configs:
+        - targets: ["prom-alertmanager:9093"]
+serverFiles:
+  prometheus.yml:
+    scrape_configs:
+      - job_name: telemetry
+        kubernetes_sd_configs:
+          - role: pod
+            namespaces:
+              names: [telemetry]
+        relabel_configs:
+          - source_labels: [__meta_kubernetes_pod_label_app, __meta_kubernetes_pod_container_port_name, __meta_kubernetes_pod_ready]
+            regex: "telemetry;http;true"
+            action: keep
+          - source_labels: [__meta_kubernetes_pod_name]
+            target_label: pod
+      - job_name: k8s
+        static_configs:
+          - targets: ["prom-kube-state-metrics:8080"]
+      - job_name: prometheus
+        static_configs:
+          - targets: ["localhost:9090"]
+  alerting_rules.yml:
+    groups:
+      - name: stream
+        rules:
+          - alert: AnomalyBurst
+            expr: sum(increase(telemetry_anomalies_total[1m])) > 5
+            labels: {severity: warning}
+            annotations:
+              summary: "За последнюю минуту сервис обнаружил больше пяти аномалий"

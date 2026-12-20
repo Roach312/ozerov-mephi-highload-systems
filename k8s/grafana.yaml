@@ -1,0 +1,74 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: grafana-provision
+data:
+  datasource.yaml: |
+    apiVersion: 1
+    datasources:
+      - name: Prometheus
+        uid: prom
+        type: prometheus
+        access: proxy
+        url: http://prom-prometheus-server
+        isDefault: true
+        jsonData: {timeInterval: 5s}
+  dashboards.yaml: |
+    apiVersion: 1
+    providers:
+      - name: telemetry
+        type: file
+        options:
+          path: /etc/telemetry
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: grafana
+spec:
+  replicas: 1
+  selector:
+    matchLabels: {app: grafana}
+  template:
+    metadata:
+      labels: {app: grafana}
+    spec:
+      automountServiceAccountToken: false
+      containers:
+        - name: grafana
+          image: grafana/grafana:12.1.1
+          env:
+            - {name: GF_AUTH_ANONYMOUS_ENABLED, value: "true"}
+            - {name: GF_AUTH_ANONYMOUS_ORG_ROLE, value: Viewer}
+            - {name: GF_AUTH_DISABLE_LOGIN_FORM, value: "true"}
+            - {name: GF_AUTH_BASIC_ENABLED, value: "false"}
+            - {name: GF_SECURITY_DISABLE_INITIAL_ADMIN_CREATION, value: "true"}
+            - {name: GF_ANALYTICS_REPORTING_ENABLED, value: "false"}
+            - {name: GF_ANALYTICS_CHECK_FOR_UPDATES, value: "false"}
+            - {name: GF_PLUGINS_PREINSTALL_DISABLED, value: "true"}
+          ports:
+            - {name: web, containerPort: 3000}
+          readinessProbe:
+            httpGet: {path: /api/health, port: web}
+            periodSeconds: 5
+          resources:
+            requests: {cpu: 50m, memory: 100Mi}
+            limits: {cpu: 500m, memory: 384Mi}
+          volumeMounts:
+            - {name: setup, mountPath: /etc/grafana/provisioning/datasources/prometheus.yaml, subPath: datasource.yaml}
+            - {name: setup, mountPath: /etc/grafana/provisioning/dashboards/provider.yaml, subPath: dashboards.yaml}
+            - {name: dashboards, mountPath: /etc/telemetry}
+      volumes:
+        - name: setup
+          configMap: {name: grafana-provision}
+        - name: dashboards
+          configMap: {name: telemetry-dashboards}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: grafana
+spec:
+  selector: {app: grafana}
+  ports:
+    - {port: 3000, targetPort: web}

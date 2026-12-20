@@ -1,0 +1,17 @@
+.DS_Store
+.env
+.tmp/
+*.pprof
+*.pdf
+*.zip
+*.png
+*.jpg
+*.mov
+*.mp4
+*.docx
+*.pptx
+coverage.out
+
+.idea/
+.vscode/
+*.iml

@@ -1,0 +1,15 @@
+controller:
+  replicaCount: 1
+  service:
+    type: NodePort
+    nodePorts:
+      http: 30080
+    enableHttps: false
+  admissionWebhooks:
+    enabled: false
+  config:
+    disable-access-log: "true"
+    worker-processes: "2"
+  resources:
+    requests: {cpu: 50m, memory: 64Mi}
+    limits: {cpu: "1", memory: 180Mi}
